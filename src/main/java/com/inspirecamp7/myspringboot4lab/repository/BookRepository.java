@@ -9,4 +9,6 @@ import java.util.Optional;
 public interface BookRepository extends JpaRepository<Book, Long> {
     Optional<Book> findByIsbn(String isbn);
     List<Book> findByAuthor(String author);
+    // 2-3
+    boolean existsByIsbn(String isbn);  // ISBN 존재 여부 확인
 }
