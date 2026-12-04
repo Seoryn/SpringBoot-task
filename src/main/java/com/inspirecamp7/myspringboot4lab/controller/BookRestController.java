@@ -32,19 +32,24 @@ public class BookRestController {
     // 3. ID로 도서 조회
     @GetMapping("/{id}")
     public ResponseEntity<Book> getBookById(@PathVariable Long id) {
-        return bookRepository.findById(id).map(book -> ResponseEntity.ok(book)).orElse(ResponseEntity.notFound().build());
+        return bookRepository.findById(id)  // ID로 조회 후 Optinal<Book> 리턴
+                .map(book -> ResponseEntity.ok(book))    // 존재하면 HTTP 200과 Book 객체 리턴
+                .orElse(ResponseEntity.notFound().build());   // 존재하지 않으면 HTTP 404 리턴
     }
 
     // 4. ISBN으로 도서 조회
     @GetMapping("/isbn/{isbn}/")
     public Book getBookByIsbn(@PathVariable String isbn) {
-        return bookRepository.findByIsbn(isbn).orElseThrow(() -> new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
+        return bookRepository.findByIsbn(isbn)
+                // 존재하지 않으면 orElseThrow()로 BusinessException 발생
+                .orElseThrow(() -> new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
     }
 
     // 5. 도서 정보 수정
     @PutMapping("/{id}")
     public Book updateBook(@PathVariable Long id, @RequestBody Book bookDetail) {
-        Book book = bookRepository.findById(id).orElseThrow(() -> new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
         book.setTitle(bookDetail.getTitle());
         book.setAuthor(bookDetail.getAuthor());
         book.setIsbn(bookDetail.getIsbn());
@@ -56,7 +61,8 @@ public class BookRestController {
     // 6. 도서 삭제
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteBook(@PathVariable Long id) {
-        Book book = bookRepository.findById(id).orElseThrow(() -> new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Book Not Found", HttpStatus.NOT_FOUND));
         bookRepository.delete(book);
         return ResponseEntity.ok("Id = " + id + " Book이 삭제 되었습니다.");
     }
