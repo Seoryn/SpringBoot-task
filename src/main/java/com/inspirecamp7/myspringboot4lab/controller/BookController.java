@@ -18,33 +18,45 @@ public class BookController {
 
     // Book 등록
     @PostMapping
-    public BookDTO.BookResponse createBook(@Valid @RequestBody BookDTO.BookCreateRequest request) {
+    public BookDTO.Response createBook(@Valid @RequestBody BookDTO.Request request) {
         return bookService.createBook(request);
     }
 
     // ID로 Book 조회
     @GetMapping("/{id}")
-    public BookDTO.BookResponse getBookById(@PathVariable Long id) {
+    public BookDTO.Response getBookById(@PathVariable Long id) {
         return bookService.getBookById(id);
     }
 
     // ISBN으로 Book 조회
-    @GetMapping("/isbn/{isbn}/")
-    public BookDTO.BookResponse getBookByIsbn(@PathVariable String isbn) {
+    @GetMapping("/isbn/{isbn}")
+    public BookDTO.Response getBookByIsbn(@PathVariable String isbn) {
         return bookService.getBookByIsbn(isbn);
     }
 
     // Book 목록 조회
     @GetMapping
-    public List<BookDTO.BookResponse> getAllBooks() {
+    public List<BookDTO.Response> getAllBooks() {
         return bookService.getAllBooks();
+    }
+
+    // 저자로 Book 검색
+    @GetMapping("/search/author")
+    public List<BookDTO.Response> searchBooksByAuthor(@RequestParam String author) {
+        return bookService.searchBooksByAuthor(author);
+    }
+
+    // 제목으로 Book 검색
+    @GetMapping("/search/title")
+    public List<BookDTO.Response> searchBooksByTitle(@RequestParam String title) {
+        return bookService.searchBooksByTitle(title);
     }
 
     // Book 수정
     @PutMapping("/{id}")
-    public BookDTO.BookResponse updateBook(
+    public BookDTO.Response updateBook(
             @PathVariable Long id,
-            @Valid @RequestBody BookDTO.BookUpdateRequest request) {
+            @Valid @RequestBody BookDTO.Request request) {
         return bookService.updateBook(id, request);
     }
 
